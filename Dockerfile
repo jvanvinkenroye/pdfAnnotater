@@ -1,5 +1,5 @@
 # ── Stage 1: Build ──────────────────────────────────────────────────────────
-FROM python:3.12.9-slim-bookworm AS builder
+FROM python:3.12-slim-bookworm AS builder
 
 # git is required by uv to resolve the swb git dependency (see pyproject.toml)
 RUN apt-get update && apt-get install -y --no-install-recommends git \
@@ -27,7 +27,7 @@ RUN --mount=type=cache,target=/root/.cache/uv \
 
 
 # ── Stage 2: Runtime ─────────────────────────────────────────────────────────
-FROM python:3.12.9-slim-bookworm
+FROM python:3.12-slim-bookworm
 
 # tesseract + ghostscript are required by ocrmypdf for the in-app OCR
 # feature (adding a text layer to scanned documents)
